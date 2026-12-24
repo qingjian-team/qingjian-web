@@ -248,6 +248,7 @@
 	"about_credit_zhujian_name": "竹简 IME",
 	"about_credit_zhujian_desc": "没有代码签名时，候选窗会被开始菜单、任务栏搜索框挡住。竹简 IME 让候选窗在输入法所在的进程里绘制，在这些地方也能正常显示。",
 	"about_credit_zhujian_link": "查看他的改动（#1082）",
+	"about_credit_zhujian_repo": "竹简输入法仓库",
 	"about_credit_cloud_tag": "带来许多有价值的想法",
 	"about_credit_cloud_name": "云朵输入法",
 	"about_credit_cloud_desc": "云朵输入法在社区讨论中提出了许多很有价值的想法，其中不少已经进入青简。",

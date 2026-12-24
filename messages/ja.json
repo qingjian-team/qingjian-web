@@ -248,6 +248,7 @@
 	"about_credit_zhujian_name": "竹簡 IME",
 	"about_credit_zhujian_desc": "コード署名がないと、候補ウィンドウがスタートメニューやタスクバーの検索ボックスに隠れてしまいます。竹簡 IME は入力メソッドが読み込まれたプロセス内で候補ウィンドウを描画するようにし、これらの画面でも正しく表示されるようにしました。",
 	"about_credit_zhujian_link": "変更を見る（#1082）",
+	"about_credit_zhujian_repo": "竹簡 IME のリポジトリ",
 	"about_credit_cloud_tag": "多くの価値あるアイデア",
 	"about_credit_cloud_name": "雲朵輸入法",
 	"about_credit_cloud_desc": "雲朵輸入法（Cloud IME）はコミュニティでの議論を通じて多くの価値あるアイデアを提案し、その多くが青簡に取り入れられています。",

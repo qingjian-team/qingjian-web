@@ -248,6 +248,7 @@
 	"about_credit_zhujian_name": "Zhujian IME",
 	"about_credit_zhujian_desc": "Ohne Codesignatur verschwindet das Kandidatenfenster hinter dem Startmenü und der Taskleistensuche. Zhujian IME (竹简 IME) hat dafür gesorgt, dass es im Hostprozess gezeichnet wird und dort richtig erscheint.",
 	"about_credit_zhujian_link": "Zu seiner Änderung (#1082)",
+	"about_credit_zhujian_repo": "Repository von Zhujian IME",
 	"about_credit_cloud_tag": "Quelle wertvoller Ideen",
 	"about_credit_cloud_name": "Cloud IME",
 	"about_credit_cloud_desc": "Cloud IME (云朵输入法) hat in Community-Diskussionen viele wertvolle Ideen eingebracht, von denen etliche inzwischen in Qingjian stecken.",

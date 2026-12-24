@@ -248,6 +248,7 @@
 	"about_credit_zhujian_name": "竹簡 IME",
 	"about_credit_zhujian_desc": "沒有程式碼簽章時，候選窗會被開始功能表、工作列搜尋框擋住。竹簡 IME 讓候選窗在輸入法所在的處理程序裡繪製，在這些地方也能正常顯示。",
 	"about_credit_zhujian_link": "查看他的改動（#1082）",
+	"about_credit_zhujian_repo": "竹簡輸入法儲存庫",
 	"about_credit_cloud_tag": "帶來許多有價值的想法",
 	"about_credit_cloud_name": "雲朵輸入法",
 	"about_credit_cloud_desc": "雲朵輸入法在社群討論中提出了許多很有價值的想法，其中不少已經進入青簡。",

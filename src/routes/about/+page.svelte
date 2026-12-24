@@ -16,36 +16,41 @@
 	];
 
 	/** 致谢的输入法与合作伙伴；水杉排第一 */
-	const credits: { tag: Text; name: Text; desc: Text; link?: { href: string; label: Text } }[] = [
+	const credits: { tag: Text; name: Text; desc: Text; links: { href: string; label: Text }[] }[] = [
 		{
 			tag: m.about_credit_shuishan_tag,
 			name: m.about_credit_shuishan_name,
 			desc: m.about_credit_shuishan_desc,
-			link: { href: 'https://msime.app', label: m.about_credit_shuishan_link }
+			links: [{ href: 'https://msime.app', label: m.about_credit_shuishan_link }]
 		},
 		{
 			tag: m.about_credit_zhiyi_tag,
 			name: m.about_credit_zhiyi_name,
 			desc: m.about_credit_zhiyi_desc,
-			link: { href: 'https://github.com/dd1000001000/zhiyi_ime', label: m.home_model_partner }
+			links: [{ href: 'https://github.com/dd1000001000/zhiyi_ime', label: m.home_model_partner }]
 		},
 		{
 			tag: m.about_credit_zhujian_tag,
 			name: m.about_credit_zhujian_name,
 			desc: m.about_credit_zhujian_desc,
-			link: {
-				href: 'https://github.com/qingjian-team/qingjian/pull/1082',
-				label: m.about_credit_zhujian_link
-			}
+			links: [
+				{ href: 'https://gitee.com/HanPang2026/zhujian', label: m.about_credit_zhujian_repo },
+				{
+					href: 'https://github.com/qingjian-team/qingjian/pull/1082',
+					label: m.about_credit_zhujian_link
+				}
+			]
 		},
 		{
 			tag: m.about_credit_cloud_tag,
 			name: m.about_credit_cloud_name,
 			desc: m.about_credit_cloud_desc,
-			link: {
-				href: 'https://github.com/WhiteCloud-OuO/CloudInputMethodEditor',
-				label: m.about_credit_cloud_link
-			}
+			links: [
+				{
+					href: 'https://github.com/WhiteCloud-OuO/CloudInputMethodEditor',
+					label: m.about_credit_cloud_link
+				}
+			]
 		}
 	];
 
@@ -119,16 +124,18 @@
 					<p class="text-[13px] font-semibold tracking-[.04em] text-teal">{credit.tag()}</p>
 					<h3 class="mt-2 text-[26px] leading-[1.3] font-bold">{credit.name()}</h3>
 					<p class="mt-3 text-[15px] leading-[1.75] text-muted">{credit.desc()}</p>
-					{#if credit.link}
-						<a
-							class="mt-4 inline-flex items-center gap-1 text-[15px] text-teal hover:underline"
-							href={credit.link.href}
-							target="_blank"
-							rel="noopener"
-						>
-							{credit.link.label()}<CaretRightIcon size={14} />
-						</a>
-					{/if}
+					<div class="mt-4 flex flex-wrap gap-x-5 gap-y-2">
+						{#each credit.links as link (link.href)}
+							<a
+								class="inline-flex items-center gap-1 text-[15px] text-teal hover:underline"
+								href={link.href}
+								target="_blank"
+								rel="noopener"
+							>
+								{link.label()}<CaretRightIcon size={14} />
+							</a>
+						{/each}
+					</div>
 				</article>
 			{/each}
 		</div>
