@@ -36,15 +36,15 @@
 			desc: m.home_bench_desc_base,
 			badge: m.home_bench_badge_builtin,
 			downloadMb: null,
-			fullTop1: 57.7,
-			fullTop3: 63.5,
-			xiaoheTop1: 55.7,
-			xiaoheTop3: 61.2,
-			macP50: 0.84,
-			macP95: 1.83,
+			fullTop1: 58.0,
+			fullTop3: 67.4,
+			xiaoheTop1: 58.5,
+			xiaoheTop3: 68.5,
+			macP50: 0.69,
+			macP95: 1.75,
 			macRamMb: 0,
-			winP50: 3.33,
-			winP95: 8.29,
+			winP50: 2.85,
+			winP95: 7.55,
 			winRamMb: 0,
 			color: '#7c858c',
 			radius: 7.5
@@ -55,34 +55,35 @@
 			desc: m.home_bench_desc_tongbian,
 			badge: m.home_bench_badge_p2c,
 			downloadMb: 40,
-			fullTop1: 64.2,
-			fullTop3: 79.1,
-			xiaoheTop1: 63.5,
-			xiaoheTop3: 79.2,
-			macP50: 7.48,
-			macP95: 18.54,
-			macRamMb: 59,
-			winP50: 25.1,
-			winP95: 62.35,
-			winRamMb: 52,
+			fullTop1: 64.4,
+			fullTop3: 76.0,
+			xiaoheTop1: 64.9,
+			xiaoheTop3: 76.2,
+			macP50: 7.17,
+			macP95: 18.76,
+			macRamMb: 88,
+			winP50: 24.03,
+			winP95: 62.01,
+			winRamMb: 51,
 			color: '#c47a1f',
-			radius: 11.5
+			radius: 12
 		},
 		{
 			id: 'feather',
 			name: m.home_bench_tier_feather,
 			desc: m.home_bench_desc_feather,
-			downloadMb: 41,
-			fullTop1: 68.5,
-			fullTop3: 79.5,
-			xiaoheTop1: 65.9,
-			xiaoheTop3: 76.4,
-			macP50: 4.51,
-			macP95: 8.23,
-			macRamMb: 54,
-			winP50: 15.94,
-			winP95: 28.59,
-			winRamMb: 65,
+			badge: m.home_bench_badge_rec,
+			downloadMb: 37,
+			fullTop1: 69.6,
+			fullTop3: 78.8,
+			xiaoheTop1: 70.2,
+			xiaoheTop3: 79.5,
+			macP50: 4.26,
+			macP95: 11.12,
+			macRamMb: 76,
+			winP50: 13.83,
+			winP95: 36.57,
+			winRamMb: 77,
 			color: '#579657',
 			radius: 11.5
 		},
@@ -90,18 +91,17 @@
 			id: 'flash',
 			name: m.home_bench_tier_flash,
 			desc: m.home_bench_desc_flash,
-			badge: m.home_bench_badge_rec,
 			downloadMb: 167,
-			fullTop1: 70.1,
-			fullTop3: 80.9,
-			xiaoheTop1: 67.4,
-			xiaoheTop3: 77.9,
-			macP50: 7.41,
-			macP95: 13.56,
-			macRamMb: 233,
-			winP50: 22.0,
-			winP95: 39.1,
-			winRamMb: 167,
+			fullTop1: 70.2,
+			fullTop3: 79.6,
+			xiaoheTop1: 70.8,
+			xiaoheTop3: 80.2,
+			macP50: 7.24,
+			macP95: 14.22,
+			macRamMb: 255,
+			winP50: 20.31,
+			winP95: 38.71,
+			winRamMb: 165,
 			color: '#336f33',
 			radius: 15.5
 		},
@@ -111,15 +111,15 @@
 			desc: m.home_bench_desc_pumpkin,
 			downloadMb: 194,
 			fullTop1: 72.2,
-			fullTop3: 82.0,
-			xiaoheTop1: 69.5,
-			xiaoheTop3: 78.8,
-			macP50: 11.41,
-			macP95: 21.14,
-			macRamMb: 265,
-			winP50: 31.3,
-			winP95: 56.0,
-			winRamMb: 214,
+			fullTop3: 81.0,
+			xiaoheTop1: 72.8,
+			xiaoheTop3: 81.7,
+			macP50: 11.2,
+			macP95: 21.72,
+			macRamMb: 282,
+			winP50: 29.94,
+			winP95: 56.26,
+			winRamMb: 210,
 			color: '#1e4a22',
 			radius: 17.5
 		}
@@ -128,7 +128,7 @@
 	let platform = $state<Platform>('mac');
 	let scheme = $state<Scheme>('full');
 	let metric = $state<Metric>('top1');
-	let selected = $state<TierId>('flash');
+	let selected = $state<TierId>('feather');
 
 	// SVG 坐标系参数：顶部预留参考线标注空间，随容器自适应缩放
 	const WIDTH = 580;
@@ -140,16 +140,11 @@
 	const xMax = $derived(platform === 'mac' ? 18 : 35);
 	const xTicks = $derived(platform === 'mac' ? [0, 4, 8, 12, 16] : [0, 8, 16, 24, 32]);
 
-	const yRange = $derived.by(() => {
-		if (metric === 'top1') {
-			return scheme === 'full'
-				? { min: 54, max: 75, ticks: [55, 60, 65, 70, 75] }
-				: { min: 52, max: 73, ticks: [55, 60, 65, 70] };
-		}
-		return scheme === 'full'
-			? { min: 60, max: 85, ticks: [60, 65, 70, 75, 80, 85] }
-			: { min: 58, max: 83, ticks: [60, 65, 70, 75, 80] };
-	});
+	const yRange = $derived(
+		metric === 'top1'
+			? { min: 55, max: 75, ticks: [55, 60, 65, 70, 75] }
+			: { min: 65, max: 85, ticks: [65, 70, 75, 80, 85] }
+	);
 
 	const xPos = (ms: number) => PAD.left + (ms / xMax) * INNER_W;
 	const yPos = (pct: number) =>
@@ -192,28 +187,11 @@
 				]
 	);
 
-	/** 各点的文字标签偏移，覆盖 Mac / Windows × 全拼 / 双拼 × 首选 / 前三全部 8 种组合，避免重叠与裁切 */
+	/** 各点的文字标签偏移，Mac / Windows × 首选 / 前三各一套，避免重叠与裁切 */
 	function labelOffset(id: TierId): { dx: number; dy: number; anchor: 'start' | 'middle' | 'end' } {
 		if (id === 'base') return { dx: 13, dy: 4, anchor: 'start' };
 
-		if (metric === 'top3' && scheme === 'xiaohe') {
-			// 小鹤双拼前三率里含章·通变（79.2%）排第一，高于知意·均衡（77.9%）与知意·高精（78.8%）
-			switch (id) {
-				case 'tongbian':
-					return { dx: 0, dy: -19, anchor: 'middle' };
-				case 'feather':
-					return { dx: -16, dy: 5, anchor: 'end' };
-				case 'flash':
-					return { dx: -4, dy: 28, anchor: 'middle' };
-				case 'pumpkin':
-					return platform === 'mac'
-						? { dx: 22, dy: 4, anchor: 'start' }
-						: { dx: 8, dy: 30, anchor: 'end' };
-			}
-		}
-
 		if (metric === 'top3') {
-			// 全拼前三率
 			switch (id) {
 				case 'feather':
 					return { dx: -16, dy: 4, anchor: 'end' };
@@ -228,7 +206,6 @@
 			}
 		}
 
-		// 首选率（全拼 / 小鹤双拼）
 		switch (id) {
 			case 'feather':
 				return { dx: -15, dy: -8, anchor: 'end' };
@@ -280,7 +257,7 @@
 			.join(' ');
 	});
 
-	const active = $derived(points.find((point) => point.tier.id === selected) ?? points[3]);
+	const active = $derived(points.find((point) => point.tier.id === selected) ?? points[2]);
 </script>
 
 <div class="mt-14 rounded-[28px] bg-band p-6 desk:p-9">
@@ -615,7 +592,7 @@
 									class="shrink-0 rounded-full px-2 py-0.5 text-[11px] font-medium {point.tier
 										.id === 'tongbian'
 										? 'bg-[#c47a1f]/12 text-[#9a5c12]'
-										: point.tier.id === 'flash'
+										: point.tier.id === 'feather'
 											? 'bg-teal/12 text-teal-dark'
 											: 'bg-black/6 text-muted'}"
 								>
