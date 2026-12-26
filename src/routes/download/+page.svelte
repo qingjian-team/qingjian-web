@@ -19,6 +19,7 @@
 		formatSize,
 		latest,
 		latestFor,
+		newerBeta,
 		patchGroups,
 		platforms,
 		unsignedHints,
@@ -232,4 +233,14 @@
 	>
 		{m.dl_releases_link()}<CaretRightIcon size={15} />
 	</a>
+	{#if newerBeta}
+		<p class="mt-4 text-[14px]">
+			<a
+				class="inline-flex items-center gap-1 text-muted hover:text-ink hover:underline"
+				href={localized(resolve('/download/releases'))}
+			>
+				{m.dl_beta_link({ version: newerBeta.version })}<CaretRightIcon size={13} />
+			</a>
+		</p>
+	{/if}
 </section>

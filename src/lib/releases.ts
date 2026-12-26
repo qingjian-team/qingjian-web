@@ -126,7 +126,7 @@ const GITLAB_MIN_VERSION = '0.4.0';
 
 /**
  * 数据来自主仓库发版时生成的 releases.json（`scripts/sync-releases.mjs` 在构建前拉到 src/content/），
- * 版本从新到旧；页面上的「当前版本」取第一条。发新版本不用改这里。
+ * 版本从新到旧；页面上的「当前版本」取最新的正式版。发新版本不用改这里。
  */
 export const releases: Release[] = feed.releases
 	.flatMap((release): Release[] => {
@@ -182,8 +182,17 @@ export const releases: Release[] = feed.releases
 			compareVersions(b.version, a.version)
 	);
 
-/** 最新的一次发布（按日期），只作没有平台信息时的退路；按平台取用 latestFor。本地预览的不算 */
-export const latest = releases.find((r) => !r.preview) ?? releases[0];
+/** 最新的正式版（按日期），只作没有平台信息时的退路；按平台取用 latestFor。测试版与本地预览的不算 */
+export const latest =
+	releases.find((r) => !r.preview && r.channel === 'stable') ??
+	releases.find((r) => !r.preview) ??
+	releases[0];
+
+/** 比最新正式版还新的测试版，下载页据此给一行试用入口；没有就为 null */
+export const newerBeta: Release | null =
+	releases.find(
+		(r) => !r.preview && r.channel === 'beta' && compareVersions(r.version, latest.version) > 0
+	) ?? null;
 
 /** 同版本号合并后的列表，从新到旧 */
 export const releaseGroups: ReleaseGroup[] = (() => {
@@ -294,24 +303,30 @@ export const releasedPlatforms: Platform[] = platforms.filter((p) =>
 );
 
 /**
- * 下载页详细介绍的那一版：最近一次各平台一起发的版本。之后只给个别平台发的补丁版不算，
+ * 下载页详细介绍的那一版：最近一次各平台一起发的正式版。之后只给个别平台发的补丁版不算，
  * 免得页面主体只剩一两行；它们见 patchGroups。
  */
 export const featuredGroup: ReleaseGroup =
 	releaseGroups.find(
-		(g) => !g.preview && releasedPlatforms.every((p) => g.builds.some((b) => b.platform === p.id))
+		(g) =>
+			!g.preview &&
+			g.channel === 'stable' &&
+			releasedPlatforms.every((p) => g.builds.some((b) => b.platform === p.id))
 	) ??
 	releaseGroups.find((g) => !g.preview) ??
 	releaseGroups[0];
 
-/** 比 featuredGroup 新、已发布的补丁版，从新到旧，下载页放在主体上方 */
+/** 比 featuredGroup 新、已发布的正式补丁版，从新到旧，下载页放在主体上方；测试版只在「往期版本」页列 */
 export const patchGroups: ReleaseGroup[] = releaseGroups
 	.slice(0, releaseGroups.indexOf(featuredGroup))
-	.filter((g) => !g.preview);
+	.filter((g) => !g.preview && g.channel === 'stable');
 
-/** 「往期版本」页列的：比 featuredGroup 旧的，外加本地开发时的未发布预览（排最前） */
+/** 「往期版本」页列的：比 featuredGroup 旧的、测试版，外加本地开发时的未发布预览（排最前） */
 export const pastGroups: ReleaseGroup[] = releaseGroups.filter(
-	(g) => g.preview || releaseGroups.indexOf(g) > releaseGroups.indexOf(featuredGroup)
+	(g) =>
+		g.preview ||
+		g.channel !== 'stable' ||
+		releaseGroups.indexOf(g) > releaseGroups.indexOf(featuredGroup)
 );
 
 /**
@@ -370,7 +385,8 @@ export function compareVersions(a: string, b: string): number {
 	}
 	if (!pa && pb) return 1;
 	if (pa && !pb) return -1;
-	return (pa ?? '').localeCompare(pb ?? '');
+	// 后缀里的序号按数值比（beta.2 < beta.10）
+	return (pa ?? '').localeCompare(pb ?? '', 'en', { numeric: true });
 }
 
 function archOfFile(file: string): Arch | null {
