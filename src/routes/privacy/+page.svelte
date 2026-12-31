@@ -65,11 +65,45 @@
 		}
 	];
 
+	/** iPhone 键盘要的权限与数据去向；badge 灰色表示缺省不开 */
+	const iphone: { title: Text; badge?: Text; desc: Text; off?: boolean }[] = [
+		{
+			title: m.privacy_ios_voice_title,
+			badge: m.privacy_ios_voice_badge,
+			desc: m.privacy_ios_voice_desc
+		},
+		{
+			title: m.privacy_ios_access_title,
+			badge: m.privacy_ios_access_badge,
+			desc: m.privacy_ios_access_desc,
+			off: true
+		},
+		{
+			title: m.privacy_ios_clip_title,
+			badge: m.privacy_ios_clip_badge,
+			desc: m.privacy_ios_clip_desc
+		},
+		{
+			title: m.privacy_ios_cloud_title,
+			badge: m.privacy_ios_cloud_badge,
+			desc: m.privacy_ios_cloud_desc,
+			off: true
+		},
+		{
+			title: m.privacy_ios_contacts_title,
+			badge: m.privacy_ios_contacts_badge,
+			desc: m.privacy_ios_contacts_desc,
+			off: true
+		},
+		{ title: m.privacy_ios_data_title, desc: m.privacy_ios_data_desc }
+	];
+
 	const recorded = [
 		m.privacy_local_settings,
 		m.privacy_local_habits,
 		m.privacy_local_vocab,
 		m.privacy_local_stats,
+		m.privacy_local_clipboard,
 		m.privacy_local_logs,
 		m.privacy_local_custom
 	];
@@ -236,15 +270,45 @@
 	</div>
 </section>
 
+<!-- iPhone 版 -->
+<section id="iphone" class="scroll-mt-16 px-5 py-24 desk:py-32">
+	<div class="mx-auto max-w-[1120px]">
+		<header class="mx-auto max-w-[44em] text-center text-balance">
+			<h2 class={heading}>{m.privacy_ios_title()}</h2>
+			<p class={lead}>{m.privacy_ios_desc()}</p>
+		</header>
+		<div class="mt-16 grid gap-5 desk:grid-cols-2">
+			{#each iphone as item (item.title)}
+				<article class="{card} bg-band">
+					<div class="flex flex-wrap items-center gap-2.5">
+						<h3 class="text-[21px] leading-[1.35] font-semibold">{item.title()}</h3>
+						{#if item.badge}
+							<span
+								class="rounded-full px-2.5 py-0.5 text-[12px] font-medium whitespace-nowrap {item.off
+									? 'bg-white text-muted'
+									: 'bg-[#fff1dc] text-[#9a5200]'}">{item.badge()}</span
+							>
+						{/if}
+					</div>
+					<p class="mt-3 text-[15px] leading-[1.75] text-muted">{item.desc()}</p>
+				</article>
+			{/each}
+		</div>
+		<p class="mx-auto mt-8 max-w-[56em] text-center text-[13px] leading-[1.7] text-muted">
+			{m.privacy_ios_testflight()}
+		</p>
+	</div>
+</section>
+
 <!-- 日志 -->
-<section id="logs" class="scroll-mt-16 px-5 py-24 desk:py-32">
+<section id="logs" class="scroll-mt-16 bg-band px-5 py-24 desk:py-32">
 	<div class="mx-auto max-w-[1120px]">
 		<header class="mx-auto max-w-[44em] text-center text-balance">
 			<h2 class={heading}>{m.privacy_logs_title()}</h2>
 			<p class={lead}>{m.privacy_logs_desc()}</p>
 		</header>
 		<div class="mt-16 grid gap-5 desk:grid-cols-2">
-			<article class="{card} bg-band">
+			<article class="{card} bg-white">
 				<div class="flex flex-wrap items-center gap-2.5">
 					<h3 class="text-[21px] leading-[1.35] font-semibold">{m.privacy_log_input_title()}</h3>
 					<span
@@ -259,7 +323,7 @@
 					<li>{m.privacy_log_input_3()}</li>
 				</ul>
 			</article>
-			<article class="{card} bg-band">
+			<article class="{card} bg-white">
 				<h3 class="text-[21px] leading-[1.35] font-semibold">{m.privacy_log_run_title()}</h3>
 				<p class="mt-3 text-[15px] leading-[1.75] text-muted">{m.privacy_log_run_desc()}</p>
 				<p class="mt-3 text-[15px] leading-[1.75] text-muted">{m.privacy_log_run_pack()}</p>
@@ -269,7 +333,7 @@
 </section>
 
 <!-- 删除 -->
-<section id="delete" class="scroll-mt-16 bg-band px-5 py-24 desk:py-32">
+<section id="delete" class="scroll-mt-16 px-5 py-24 desk:py-32">
 	<div class="mx-auto max-w-[1120px]">
 		<header class="mx-auto max-w-[44em] text-center text-balance">
 			<h2 class={heading}>{m.privacy_delete_title()}</h2>
@@ -277,7 +341,7 @@
 		</header>
 		<div class="mt-16 grid gap-5 desk:grid-cols-2">
 			{#each platforms as id (id)}
-				<article class="{card} bg-white">
+				<article class="{card} min-w-0 bg-band">
 					<h3 class="flex items-center gap-2.5 text-[21px] leading-[1.35] font-semibold">
 						<PlatformLogo {id} size={20} />{platformName[id]}
 					</h3>
@@ -292,7 +356,7 @@
 					</p>
 					{#if id === 'macos'}
 						<pre
-							class="mt-4 overflow-x-auto rounded-[14px] bg-band px-4 py-3 text-[13px] leading-[1.6]"><code
+							class="mt-4 overflow-x-auto rounded-[14px] bg-white px-4 py-3 text-[13px] leading-[1.6]"><code
 								>{MAC_UNINSTALL}</code
 							></pre>
 					{:else if id === 'linux'}
@@ -301,7 +365,7 @@
 				</article>
 			{/each}
 		</div>
-		<article class="{card} mt-5 bg-white">
+		<article class="{card} mt-5 bg-band">
 			<h3 class="text-[21px] leading-[1.35] font-semibold">{m.privacy_delete_partial_title()}</h3>
 			<ul class={bullets}>
 				<li>{m.privacy_delete_partial_1()}</li>
